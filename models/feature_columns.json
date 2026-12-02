@@ -1,0 +1,22 @@
+[
+  "latitude",
+  "longitude",
+  "elevation",
+  "precipitation",
+  "precip_3day_sum",
+  "precip_7day_sum",
+  "precip_14day_sum",
+  "temperature",
+  "temp_3day_avg",
+  "humidity",
+  "pressure",
+  "wind_speed",
+  "soil_moisture",
+  "soil_3day_avg",
+  "evapotranspiration",
+  "river_discharge",
+  "river_discharge_3day_max",
+  "month",
+  "day_of_year",
+  "is_monsoon"
+]
