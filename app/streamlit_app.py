@@ -115,7 +115,21 @@ def main() -> None:
             lat = st.session_state.selected_lat
             lon = st.session_state.selected_lon
 
-            m = folium.Map(location=[30.3753, 69.3451], zoom_start=5, tiles="CartoDB positron")
+            m = folium.Map(location=[30.3753, 69.3451], zoom_start=5, tiles="OpenStreetMap")
+            folium.TileLayer(
+                tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+                attr="Esri",
+                name="Terrain / Topographic",
+                overlay=False,
+                control=True,
+            ).add_to(m)
+            folium.TileLayer(
+                tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+                attr="Esri",
+                name="Satellite Imagery",
+                overlay=False,
+                control=True,
+            ).add_to(m)
             for loc in PAKISTAN_LOCATIONS:
                 folium.CircleMarker(
                     location=[loc["lat"], loc["lon"]],
@@ -131,6 +145,7 @@ def main() -> None:
                 tooltip=f"Selected: {lat:.4f}, {lon:.4f}",
                 icon=folium.Icon(color="red", icon="tint", prefix="fa"),
             ).add_to(m)
+            folium.LayerControl(position="topright").add_to(m)
 
             map_state = st_folium(m, height=540, width=None, returned_objects=["last_clicked"])
             if map_state and map_state.get("last_clicked"):
@@ -203,11 +218,12 @@ def main() -> None:
                 unsafe_allow_html=True,
             )
 
-            w1, w2, w3, w4 = st.columns(4)
+            w1, w2 = st.columns(2)
             w1.metric("Today Rain", f"{today_row['precipitation']:.1f} mm")
             w2.metric("7-Day Rain", f"{today_row['precip_7day_sum']:.1f} mm")
+            w3, w4 = st.columns(2)
             w3.metric("River Flow", f"{today_row['river_discharge']:.1f} m³/s")
-            w4.metric("Soil Moisture", f"{today_row['soil_moisture']:.2f}")
+            w4.metric("Soil Moisture", f"{today_row['soil_moisture']:.2f} m³/m³")
 
             st.markdown("**Recommended Actions**")
             for act in risk["actions"]:
