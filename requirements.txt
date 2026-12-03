@@ -12,3 +12,6 @@ geopy>=2.4.0
 imbalanced-learn>=0.12.0
 joblib>=1.4.0
 shap>=0.46.0
+
+'cd D:\GitHub\Flood-Prediction-ML-Model
+.\venv\Scripts\python.exe -m streamlit run app\streamlit_app.py'
